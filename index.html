@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- SEO -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finomics — Professional Bookkeeping & BAS for Australian Businesses</title>
+  <meta name="description" content="Certified bookkeeping, payroll, BAS & PAYG services. Proficient in MYOB, Xero & Excel. Get clarity in your numbers." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- ============================= -->
+  <!-- (a) FAVICON — MODERN SVG MARK -->
+  <!-- Adds a professional inline SVG favicon using Montserrat "F" in primary navy -->
+  <!-- ============================= -->
+  <link rel="icon" type="image/svg+xml"
+        href='data:image/svg+xml;utf8,
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <rect width="64" height="64" rx="14" fill="%23FFFFFF"/>
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+                font-family="Montserrat, Arial, sans-serif" font-size="42" font-weight="700" fill="%230C2D48">F</text>
+        </svg>' />
+
+  <style>
+    /* ---------------------------
+       THEME & RESET
+    ----------------------------*/
+    :root{
+      /* Palette */
+      --color-primary:#0C2D48;       /* Deep Navy */
+      --color-accent:#CDA349;        /* Soft Ochre */
+      --color-white:#FFFFFF;
+      --color-warm:#F7F7F7;          /* Warm Light Grey */
+      --color-text:#111827;          /* Near-black for H1/H2 */
+      --color-body:#6B7280;          /* Mid Grey body text */
+
+      /* Sizing */
+      --container:1152px;
+      --radius:16px;
+      --radius-sm:12px;
+      --shadow:0 12px 30px rgba(12,45,72,.08);
+
+      /* Typography scale */
+      --h1:48px;
+      --h1-lh:56px;
+      --h2:32px;
+      --h2-lh:40px;
+      --h3:24px;
+      --h3-lh:32px;
+      --body:16px;
+      --body-lh:28px;
+      --small:14px;
+
+      /* Timing */
+      --ease:cubic-bezier(.22,.61,.36,1);
+      --dur:420ms;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Lato",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+      color:var(--color-body);
+      font-size:var(--body);
+      line-height:var(--body-lh);
+      background:var(--color-white);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    img{max-width:100%; height:auto; display:block}
+    a{color:var(--color-accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--container); margin:0 auto; padding:0 24px}
+    h1,h2,h3{font-family:"Montserrat",sans-serif; color:var(--color-text); margin:0 0 12px}
+    h1{font-size:var(--h1); line-height:var(--h1-lh); letter-spacing:-0.01em}
+    h2{font-size:var(--h2); line-height:var(--h2-lh)}
+    h3{font-size:var(--h3); line-height:var(--h3-lh)}
+    p{margin:0 0 16px}
+    .muted{color:var(--color-body)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Focus visible for a11y */
+    :focus-visible{outline:3px solid var(--color-accent); outline-offset:2px; border-radius:8px}
+
+    /* Buttons */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px; padding:14px 22px; border-radius:16px;
+      font-family:"Montserrat",sans-serif; font-weight:600; text-transform:uppercase;
+      color:var(--color-primary); background:var(--color-accent);
+      border:1px solid rgba(0,0,0,.05);
+      transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), opacity var(--dur) var(--ease);
+      cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+    .btn:active{transform:translateY(0)}
+    .btn.linklike{background:transparent; border:none; padding:0; text-transform:none; font-weight:600}
+    .btn.linklike:hover{text-decoration:underline; box-shadow:none; transform:none}
+
+    /* Header / Nav */
+    header{
+      position:sticky; top:0; z-index:50; background:var(--color-white);
+      border-bottom:1px solid rgba(12,45,72,.06);
+      backdrop-filter:saturate(180%) blur(6px);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; height:72px;
+    }
+    .brand{font-family:"Montserrat",sans-serif; font-weight:700; letter-spacing:.08em; color:var(--color-primary)}
+    nav ul{display:flex; align-items:center; gap:24px; list-style:none; margin:0; padding:0}
+    nav a{color:var(--color-text); font-weight:500}
+    nav a:hover{text-decoration:none; color:var(--color-primary)}
+    .nav-cta{margin-left:8px}
+    .menu-btn{display:none; background:none; border:none; padding:10px; border-radius:10px}
+    .menu-icon{width:24px; height:2px; background:var(--color-text); position:relative; display:block}
+    .menu-icon:before,.menu-icon:after{content:""; position:absolute; left:0; width:24px; height:2px; background:var(--color-text)}
+    .menu-icon:before{top:-7px}.menu-icon:after{top:7px}
+
+    /* Mobile nav */
+    @media (max-width: 960px){
+      nav ul{display:none}
+      .menu-btn{display:block}
+      .nav.open ul{
+        display:flex; flex-direction:column; align-items:flex-start; gap:16px;
+        position:absolute; top:72px; left:0; right:0; background:var(--color-white);
+        padding:16px 24px 24px; border-bottom:1px solid rgba(12,45,72,.06)
+      }
+      .nav.open .nav-cta{display:inline-flex}
+    }
+
+    /* Section spacing */
+    section{scroll-margin-top:90px}
+    .section{padding:80px 0}
+    .section.warm{background:var(--color-warm)}
+
+    /* Hero */
+    .hero{
+      position:relative; padding:96px 0 72px; overflow:hidden;
+      background:
+        /* subtle diagonal line pattern */
+        repeating-linear-gradient(135deg, rgba(12,45,72,.06) 0 1px, transparent 1px 18px),
+        linear-gradient(180deg, rgba(12,45,72,.08), rgba(12,45,72,0));
+    }
+    .hero .grid{
+      display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center;
+    }
+    .hero .dash-illustration{
+      border-radius:var(--radius); background:linear-gradient(180deg,#fff, #f3f6f9);
+      padding:24px; box-shadow:var(--shadow); border:1px solid rgba(12,45,72,.06)
+    }
+    .hero .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
+    .chip{padding:8px 12px; border-radius:12px; border:1px dashed rgba(12,45,72,.12); background:#fff; text-align:center; font-size:var(--small)}
+    .hero .cta-row{display:flex; gap:16px; align-items:center; margin-top:20px}
+    .hero .sub{color:var(--color-body); max-width:52ch}
+
+    @media (max-width: 960px){
+      .hero .grid{grid-template-columns:1fr; gap:32px}
+      h1{font-size:40px; line-height:48px}
+    }
+
+    /* Proficiency bar */
+    .pro-bar{background:var(--color-warm); padding:18px 0; border-top:1px solid rgba(12,45,72,.06); border-bottom:1px solid rgba(12,45,72,.06)}
+    .pro-logos{display:flex; align-items:center; justify-content:center; gap:40px; flex-wrap:wrap}
+    .logo-badge{
+      display:flex; align-items:center; justify-content:center;
+      height:38px; padding:0 18px; border-radius:12px;
+      background:#fff; border:1px solid rgba(12,45,72,.08); color:#2c3e50; font-weight:700; letter-spacing:.02em
+    }
+
+    /* Services */
+    .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+    @media (max-width: 960px){ .cards{grid-template-columns:1fr; gap:16px} }
+    .card{
+      background:#fff; border:1px solid rgba(12,45,72,.08); border-radius:var(--radius);
+      padding:24px; transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+    .card:hover{transform:translateY(-4px); box-shadow:var(--shadow)}
+    .card h3{margin-top:12px}
+    .card p{margin-top:8px}
+    .icon{width:32px; height:32px; stroke:#0C2D48}
+
+    /* ---------- (c) SERVICES ICON MICRO-ANIMATIONS ---------- */
+    /* Calculator keys depress */
+    .card:hover .calc-key { transform: translateY(1px); transition: transform 180ms var(--ease); transform-box: fill-box; }
+    /* Shield check draws */
+    .card:hover .checkmark { stroke-dasharray: 60; stroke-dashoffset: 0; transition: stroke-dashoffset 420ms var(--ease); }
+    .checkmark { stroke-dasharray: 60; stroke-dashoffset: 60; }
+    /* Bar chart bounce */
+    .card:hover .bar-anim { transform: scaleY(1.1); transform-origin: bottom; transition: transform 240ms var(--ease); transform-box: fill-box; }
+
+    /* Why Finomics */
+    .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+    @media (max-width: 960px){ .why-grid{grid-template-columns:1fr; gap:16px} }
+    .why-item{background:#fff; border:1px solid rgba(12,45,72,.08); border-radius:var(--radius); padding:24px}
+    .why-item h3{margin-top:12px}
+
+    /* ---------- (d) FOUNDER CARD LAYOUT ---------- */
+    .founder{
+      display:grid; grid-template-columns:80px 1fr; gap:16px; align-items:center;
+    }
+    .founder .avatar{
+      width:80px; height:80px; border-radius:999px; background:linear-gradient(180deg,#e6e9ee,#cacfd8);
+      border:1px solid rgba(12,45,72,.15);
+    }
+    .signature{margin-top:6px}
+    .signature path{stroke:var(--color-primary); stroke-width:2; fill:none; opacity:.9}
+
+    /* Testimonials */
+    .t-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px}
+    @media (max-width: 960px){ .t-grid{grid-template-columns:1fr} }
+    .t-card{
+      background:#fff; border:1px solid rgba(12,45,72,.08); border-radius:var(--radius);
+      padding:24px; position:relative;
+    }
+    .t-quote{font-size:18px; line-height:30px; color:var(--color-text)}
+    .t-author{margin-top:12px; font-weight:600; color:var(--color-primary); display:flex; align-items:center; gap:10px}
+    /* ---------- (e) STARS & LOGO PLACEHOLDERS ---------- */
+    .stars{display:flex; gap:4px; margin-bottom:10px}
+    .star{width:16px; height:16px; fill:var(--color-accent)}
+    .logo-dot{width:18px; height:18px; border-radius:999px; background:#d4dbe2; border:1px solid rgba(255,255,255,.6)}
+
+    /* Contact */
+    .contact-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:24px}
+    @media (max-width: 960px){ .contact-grid{grid-template-columns:1fr} }
+    form{background:#fff; border:1px solid rgba(12,45,72,.08); border-radius:var(--radius); padding:24px}
+    label{display:block; font-weight:600; color:var(--color-text); margin-bottom:6px}
+    .field{position:relative}
+    input, textarea, select{
+      width:100%; border:1px solid rgba(12,45,72,.2); border-radius:12px; padding:12px 42px 12px 14px; font:inherit;
+      transition:border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+      background:#fff;
+    }
+    textarea{min-height:140px; resize:vertical}
+    input:focus, textarea:focus, select:focus{border-color:var(--color-accent); box-shadow:0 0 0 4px rgba(205,163,73,.15)}
+    .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    @media (max-width: 640px){ .form-row{grid-template-columns:1fr} }
+    .meta{background:#fff; border:1px solid rgba(12,45,72,.08); border-radius:var(--radius); padding:24px}
+    .meta a{word-break:break-word}
+
+    .success{
+      display:none; margin-top:12px; padding:12px 14px; border-radius:12px;
+      background:linear-gradient(180deg,#fff7e3,#fff); border:1px solid rgba(205,163,73,.35);
+      color:#5b4b24;
+    }
+
+    /* ---------- (f) REAL-TIME FIELD STATUS ICONS ---------- */
+    .status-icon{
+      position:absolute; right:12px; top:50%; transform:translateY(-50%); width:18px; height:18px; pointer-events:none;
+      opacity:.0; transition:opacity 200ms var(--ease);
+    }
+    .field.valid .status-icon.ok{opacity:1}
+    .field.invalid .status-icon.err{opacity:1}
+    .field.invalid input, .field.invalid textarea{border-color:#c62828; box-shadow:0 0 0 4px rgba(198,40,40,.1)}
+    .field.valid input, .field.valid textarea{border-color:#2e7d32; box-shadow:0 0 0 4px rgba(46,125,50,.12)}
+
+    /* Footer */
+    footer{background:var(--color-primary); color:#e5edf3; padding:48px 0 24px; margin-top:24px}
+    .f-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px}
+    @media (max-width: 960px){ .f-grid{grid-template-columns:1fr} }
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.12); margin-top:24px; padding-top:16px; font-size:var(--small); color:#c9d6df}
+
+    /* ---------- (g) SOCIAL ICONS ---------- */
+    .socials{display:flex; gap:12px; margin-top:10px}
+    .socials a{display:inline-flex; width:28px; height:28px; align-items:center; justify-content:center; border-radius:8px; color:#e5edf3}
+    .socials a svg{width:18px; height:18px; fill:currentColor}
+    .socials a:hover{color:var(--color-accent)}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0; transform:translateY(16px); transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease)}
+    .reveal.is-visible{opacity:1; transform:none}
+
+    /* ---------- (b) HERO SVG ANIMATION PREP ---------- */
+    .hero-svg .h-card{opacity:0; transform:translateX(-12px)}
+    .hero-svg.animate .h-card{animation:cardIn 540ms var(--ease) forwards}
+    /* Stagger via inline style or nth-child-like classes */
+    .hero-svg .h-card.d1{animation-delay:.06s}
+    .hero-svg .h-card.d2{animation-delay:.14s}
+    .hero-svg .h-card.d3{animation-delay:.22s}
+    .hero-svg .h-card.d4{animation-delay:.30s}
+    .hero-svg .h-card.d5{animation-delay:.38s}
+    .hero-svg .h-card.d6{animation-delay:.46s}
+    @keyframes cardIn{to{opacity:1; transform:none}}
+
+    .hero-svg .trend{stroke-dasharray:0; stroke-dashoffset:0}
+    .hero-svg.animate .trend{animation:drawLine 1200ms var(--ease) forwards}
+    @keyframes drawLine{from{stroke-dashoffset:var(--line-len)} to{stroke-dashoffset:0}}
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .reveal{opacity:1; transform:none}
+      .btn, .card{transition:none}
+      html{scroll-behavior:auto}
+      .hero-svg .h-card,
+      .hero-svg .trend{animation:none}
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="sr-only">Skip to content</a>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container nav" id="topNav">
+      <div class="brand" aria-label="Finomics logo text">FINOMICS</div>
+      <button class="menu-btn" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle menu">
+        <span class="menu-icon"></span>
+      </button>
+      <nav id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Finomics</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn nav-cta" href="#contact">Get a Free Consultation</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero section">
+      <div class="container">
+        <div class="grid">
+          <div class="reveal">
+            <h1>Clarity in your numbers. Freedom to grow your business.</h1>
+            <p class="sub">
+              Expert bookkeeping and BAS services for Australian businesses, powered by Xero &amp; MYOB.
+            </p>
+            <div class="hero cta-row">
+              <a class="btn" href="#contact">Get a Free Consultation</a>
+              <a class="btn linklike" href="#services">Discover our services</a>
+            </div>
+          </div>
+
+          <!-- ============================= -->
+          <!-- (b) HERO SVG WITH ANIMATIONS  -->
+          <!-- Cards fade/slide; bars grow; line draws -->
+          <!-- ============================= -->
+          <div class="dash-illustration reveal" aria-hidden="true">
+            <svg id="heroSVG" class="hero-svg" width="100%" height="220" viewBox="0 0 720 220" role="img" aria-label="Abstract financial dashboard">
+              <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff"/>
+                  <stop offset="1" stop-color="#eef3f7"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="720" height="220" rx="12" fill="url(#g)" stroke="rgba(12,45,72,.12)"></rect>
+
+              <!-- Header pills -->
+              <rect class="h-card d1" x="24" y="22" width="220" height="36" rx="8" fill="#fff" stroke="rgba(12,45,72,.15)"></rect>
+              <rect class="h-card d2" x="260" y="22" width="180" height="36" rx="8" fill="#fff" stroke="rgba(12,45,72,.15)"></rect>
+
+              <!-- Left chart card -->
+              <rect class="h-card d3" x="24" y="70" width="308" height="120" rx="12" fill="#fff" stroke="rgba(12,45,72,.15)"></rect>
+              <!-- Right stat tiles -->
+              <rect class="h-card d4" x="348" y="70" width="160" height="54" rx="10" fill="#fff" stroke="rgba(12,45,72,.15)"></rect>
+              <rect class="h-card d5" x="516" y="70" width="180" height="54" rx="10" fill="#fff" stroke="rgba(12,45,72,.15)"></rect>
+              <rect class="h-card d6" x="348" y="132" width="348" height="58" rx="10" fill="#fff" stroke="rgba(12,45,72,.15)"></rect>
+
+              <!-- Bars (will grow from baseline via JS) -->
+              <g id="bars" transform="translate(46,96)" stroke="#0C2D48" stroke-width="6" opacity=".6">
+                <line class="bar" x1="0" y1="60" x2="0" y2="20"></line>
+                <line class="bar" x1="26" y1="60" x2="26" y2="34"></line>
+                <line class="bar" x1="52" y1="60" x2="52" y2="10"></line>
+                <line class="bar" x1="78" y1="60" x2="78" y2="38"></line>
+                <line class="bar" x1="104" y1="60" x2="104" y2="18"></line>
+                <line class="bar" x1="130" y1="60" x2="130" y2="28"></line>
+              </g>
+
+              <!-- Trend line (draw path) -->
+              <polyline id="trend" class="trend" points="360,160 390,146 420,151 450,132 480,140 510,126 540,134 570,118 598,124 688,112"
+                        fill="none" stroke="#CDA349" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+
+            <div class="stat-row" aria-hidden="true">
+              <div class="chip">BAS ready ✓</div>
+              <div class="chip">Payroll on time</div>
+              <div class="chip">Cashflow clarity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proficiency Bar -->
+    <div class="pro-bar" aria-label="Certified & Proficient">
+      <div class="container pro-logos">
+        <!-- Using text badges as monochrome logo stand-ins for legal safety -->
+        <span class="logo-badge" aria-label="MYOB">MYOB</span>
+        <span class="logo-badge" aria-label="Xero">Xero</span>
+        <span class="logo-badge" aria-label="Microsoft Excel">Excel</span>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="reveal">Our Services</h2>
+        <div class="cards">
+          <!-- Bookkeeping -->
+          <article class="card reveal">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" role="img" aria-label="Calculator icon">
+              <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <rect x="8" y="7" width="8" height="2" rx="1" stroke="currentColor" stroke-width="2"/>
+              <rect class="calc-key" x="7" y="11" width="3" height="3" rx="1" stroke="currentColor" stroke-width="2"/>
+              <rect class="calc-key" x="12" y="11" width="3" height="3" rx="1" stroke="currentColor" stroke-width="2"/>
+              <rect class="calc-key" x="7" y="16" width="3" height="3" rx="1" stroke="currentColor" stroke-width="2"/>
+              <rect class="calc-key" x="12" y="16" width="3" height="3" rx="1" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <h3>Bookkeeping</h3>
+            <p>Accurate, organised records tailored to your business—so you can make decisions with confidence.</p>
+          </article>
+
+          <!-- Payroll & Super -->
+          <article class="card reveal">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" role="img" aria-label="Payslip icon">
+              <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <line x1="8" y1="8" x2="16" y2="8" stroke="currentColor" stroke-width="2"/>
+              <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2"/>
+              <circle cx="9" cy="16.5" r="1.5" stroke="currentColor" stroke-width="2"/>
+              <line x1="12" y1="16.5" x2="16" y2="16.5" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <h3>Payroll &amp; Superannuation</h3>
+            <p>On-time, compliant payroll with super handled—your team gets paid right, every time.</p>
+          </article>
+
+          <!-- BAS & PAYG -->
+          <article class="card reveal">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" role="img" aria-label="Shield checklist icon">
+              <path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5l7-3z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path class="checkmark" d="M8 11l2 2 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+            <h3>BAS &amp; PAYG</h3>
+            <p>Stay compliant and stress-free with accurate, timely lodgements.</p>
+          </article>
+
+          <!-- Reconciliations -->
+          <article class="card reveal">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" role="img" aria-label="Bank statements icon">
+              <rect x="5" y="3" width="12" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+              <rect x="9" y="7" width="10" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+              <line x1="11" y1="11" x2="17" y2="11" stroke="currentColor" stroke-width="2"/>
+              <line x1="11" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <h3>Reconciliations</h3>
+            <p>Fast, precise reconciliations that catch errors early and keep your books clean.</p>
+          </article>
+
+          <!-- Receivables & Payables -->
+          <article class="card reveal">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" role="img" aria-label="Arrows in and out icon">
+              <path d="M7 5v10m0 0l-3-3m3 3l3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17 19V9m0 0l-3 3m3-3l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Receivables &amp; Payables</h3>
+            <p>Streamlined invoicing and payment tracking to improve cash flow.</p>
+          </article>
+
+          <!-- Reporting -->
+          <article class="card reveal">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" role="img" aria-label="Bar chart icon">
+              <rect class="bar-anim" x="4" y="10" width="3" height="8" rx="1" stroke="currentColor" stroke-width="2" transform-origin="bottom"/>
+              <rect class="bar-anim" x="10.5" y="6" width="3" height="12" rx="1" stroke="currentColor" stroke-width="2" transform-origin="bottom"/>
+              <rect class="bar-anim" x="17" y="12" width="3" height="6" rx="1" stroke="currentColor" stroke-width="2" transform-origin="bottom"/>
+              <line x1="3" y1="20" x2="21" y2="20" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <h3>Reporting</h3>
+            <p>Clear monthly reports and insights that translate numbers into next steps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Finomics -->
+    <section id="why" class="section warm">
+      <div class="container">
+        <h2 class="reveal">Your Dedicated Financial Partner</h2>
+        <div class="why-grid">
+          <!-- ============================= -->
+          <!-- (d) FOUNDER INTRO CARD       -->
+          <!-- Replaces certificate icon with humanized layout -->
+          <!-- ============================= -->
+          <article class="why-item reveal">
+            <div class="founder" aria-label="Founder introduction">
+              <div class="avatar" aria-hidden="true"></div>
+              <div>
+                <h3>Ali Zaheer</h3>
+                <p class="muted">Certified Bookkeeper &amp; Founder</p>
+                <!-- Elegant signature SVG -->
+                <svg class="signature" width="160" height="36" viewBox="0 0 160 36" role="img" aria-label="Signature of A. Zaheer">
+                  <path d="M4 26c10-10 16-10 26 0 8 8 16 6 24-6 8-12 16-12 24 0 6 10 18 14 30-6
+                           M112 20c4-6 10-10 18-6 4 2 6 6 10 10
+                           M140 22c4-2 8-2 14-4" />
+                </svg>
+              </div>
+            </div>
+            <p style="margin-top:10px">Certified Bookkeeper; proficient in MYOB, Xero &amp; Excel. Practical help, not jargon.</p>
+          </article>
+
+          <article class="why-item reveal">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" role="img" aria-label="Gears icon">
+              <circle cx="8" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+              <circle cx="16" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 12h-2m6 0h2M16 5V3m0 6v2m-9 7l2-2m8-8l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <h3>Custom Solutions</h3>
+            <p>We tailor processes and reports to fit your business—not the other way around.</p>
+          </article>
+
+          <article class="why-item reveal">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" role="img" aria-label="Heart shield icon">
+              <path d="M12 3l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V6l7-3z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M9 12c1.2-2 3.8-2 5 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <h3>Peace of Mind</h3>
+            <p>We save you time, reduce stress, and keep you confidently compliant.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section">
+      <div class="container">
+        <h2 class="reveal">What Our Clients Say</h2>
+        <div class="t-grid">
+          <blockquote class="t-card reveal" aria-label="Testimonial">
+            <!-- (e) 5-star rating -->
+            <div class="stars" aria-hidden="true">
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 3l3.09 6.26L22 10l-5 4.9L18.18 21 12 17.9 5.82 21 7 14.9 2 10l6.91-0.74L12 3z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 3l3.09 6.26L22 10l-5 4.9L18.18 21 12 17.9 5.82 21 7 14.9 2 10l6.91-0.74L12 3z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 3l3.09 6.26L22 10l-5 4.9L18.18 21 12 17.9 5.82 21 7 14.9 2 10l6.91-0.74L12 3z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 3l3.09 6.26L22 10l-5 4.9L18.18 21 12 17.9 5.82 21 7 14.9 2 10l6.91-0.74L12 3z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 3l3.09 6.26L22 10l-5 4.9L18.18 21 12 17.9 5.82 21 7 14.9 2 10l6.91-0.74L12 3z"/></svg>
+            </div>
+            <p class="t-quote">“Finomics brought order to our accounts in weeks. BAS time is no longer stressful.”</p>
+            <p class="t-author"><span class="logo-dot" aria-hidden="true"></span> — John Smith, Owner, Example Café</p>
+          </blockquote>
+
+          <blockquote class="t-card reveal" aria-label="Testimonial">
+            <div class="stars" aria-hidden="true">
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 3l3.09 6.26L22 10l-5 4.9L18.18 21 12 17.9 5.82 21 7 14.9 2 10l6.91-0.74L12 3z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 3l3.09 6.26L22 10l-5 4.9L18.18 21 12 17.9 5.82 21 7 14.9 2 10l6.91-0.74L12 3z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 3l3.09 6.26L22 10l-5 4.9L18.18 21 12 17.9 5.82 21 7 14.9 2 10l6.91-0.74L12 3z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 3l3.09 6.26L22 10l-5 4.9L18.18 21 12 17.9 5.82 21 7 14.9 2 10l6.91-0.74L12 3z"/></svg>
+              <svg class="star" viewBox="0 0 24 24"><path d="M12 3l3.09 6.26L22 10l-5 4.9L18.18 21 12 17.9 5.82 21 7 14.9 2 10l6.91-0.74L12 3z"/></svg>
+            </div>
+            <p class="t-quote">“Accurate payroll every time. We finally trust our numbers.”</p>
+            <p class="t-author"><span class="logo-dot" aria-hidden="true"></span> — Sarah Lee, Director, Westside Creative</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section warm">
+      <div class="container">
+        <h2 class="reveal">Contact</h2>
+        <div class="contact-grid">
+          <!-- Form -->
+          <form id="contactForm" class="reveal" aria-labelledby="contactFormTitle" novalidate>
+            <h3 id="contactFormTitle" class="sr-only">Request a Free Consultation</h3>
+
+            <div class="form-row">
+              <div class="field" id="field-name">
+                <label for="name">Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" required autocomplete="name" aria-required="true" />
+                <!-- (f) status icons -->
+                <svg class="status-icon ok" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2e7d32" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+                <svg class="status-icon err" viewBox="0 0 24 24" aria-hidden="true"><path fill="#c62828" d="M12 2L2 22h20L12 2zm1 15h-2v-2h2v2zm0-4h-2V8h2v5z"/></svg>
+              </div>
+              <div class="field" id="field-email">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" required autocomplete="email" aria-required="true" />
+                <svg class="status-icon ok" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2e7d32" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+                <svg class="status-icon err" viewBox="0 0 24 24" aria-hidden="true"><path fill="#c62828" d="M12 2L2 22h20L12 2zm1 15h-2v-2h2v2zm0-4h-2V8h2v5z"/></svg>
+              </div>
+            </div>
+
+            <div style="margin-top:16px" class="field" id="field-message">
+              <label for="message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" required aria-required="true" placeholder="Tell us briefly how we can help…"></textarea>
+              <svg class="status-icon ok" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2e7d32" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+              <svg class="status-icon err" viewBox="0 0 24 24" aria-hidden="true"><path fill="#c62828" d="M12 2L2 22h20L12 2zm1 15h-2v-2h2v2zm0-4h-2V8h2v5z"/></svg>
+            </div>
+
+            <div style="margin-top:18px">
+              <button type="submit" class="btn">Request a Free Consultation</button>
+              <div id="formSuccess" class="success" role="status" aria-live="polite">
+                Thanks—Ali will be in touch within one business day.
+              </div>
+            </div>
+          </form>
+
+          <!-- Direct details -->
+          <aside class="meta reveal" aria-label="Direct contact details">
+            <h3>Reach Us Directly</h3>
+            <p><strong>Phone:</strong> <a href="tel:+61421933936" aria-label="Call Finomics">0421 933 936</a></p>
+            <p><strong>Email:</strong> <a href="mailto:ask@finomics.com.au">ask@finomics.com.au</a></p>
+            <p><strong>Postal:</strong> PO Box 5191, East Victoria Park, Perth, WA 6981</p>
+            <p class="muted" style="margin-top:12px">Mon–Fri, 9am–5pm AWST • We’ll only use your details to respond to your enquiry.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <div class="brand" style="color:#fff">FINOMICS</div>
+          <p class="muted" style="color:#c9d6df; margin-top:8px">Professional Bookkeeping &amp; Business Solutions</p>
+
+          <!-- (g) Social media placeholders -->
+          <div class="socials" aria-label="Social links">
+            <a href="#" aria-label="LinkedIn (placeholder)">
+              <svg viewBox="0 0 24 24"><path d="M4.98 3.5A2.49 2.49 0 1 1 5 8.48 2.49 2.49 0 0 1 4.98 3.5zM3 9h4v12H3zM9 9h3.7v1.7h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v6H18v-5.3c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook (placeholder)">
+              <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.3l-.4 3h-1.9v7A10 10 0 0 0 22 12"/></svg>
+            </a>
+            <a href="#" aria-label="X (placeholder)">
+              <svg viewBox="0 0 24 24"><path d="M4 4h3.7l4.1 5.7L16.5 4H20l-6.4 8.5L20 20h-3.7l-4.3-6L7.5 20H4l6.6-8.7z"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube (placeholder)">
+              <svg viewBox="0 0 24 24"><path d="M23 12s0-3.4-.4-5a3 3 0 0 0-2-2C18.9 4.4 12 4.4 12 4.4s-6.9 0-8.6.6a3 3 0 0 0-2 2C1 8.6 1 12 1 12s0 3.4.4 5a3 3 0 0 0 2 2c1.7.6 8.6.6 8.6.6s6.9 0 8.6-.6a3 3 0 0 0 2-2c.4-1.6.4-5 .4-5zM10 15.5v-7l6 3.5-6 3.5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <nav aria-label="Footer">
+          <h3 class="sr-only">Footer navigation</h3>
+          <p><a href="#services">Services</a></p>
+          <p><a href="#why">Why Finomics</a></p>
+          <p><a href="#testimonials">Testimonials</a></p>
+          <p><a href="#contact">Contact</a></p>
+        </nav>
+        <div>
+          <p><strong>Phone:</strong> <a href="tel:+61421933936">0421 933 936</a></p>
+          <p><strong>Email:</strong> <a href="mailto:ask@finomics.com.au">ask@finomics.com.au</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 Finomics. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle (unchanged)
+    (function(){
+      const navWrap = document.getElementById('topNav');
+      const btn = navWrap.querySelector('.menu-btn');
+      btn.addEventListener('click', () => {
+        const open = navWrap.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      navWrap.querySelectorAll('nav a').forEach(a => {
+        a.addEventListener('click', () => {
+          navWrap.classList.remove('open');
+          btn.setAttribute('aria-expanded','false');
+        });
+      });
+    })();
+
+    // IntersectionObserver for reveal-on-scroll (unchanged)
+    (function(){
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.12});
+      els.forEach(el => io.observe(el));
+    })();
+
+    // =============================
+    // (b) HERO ANIMATIONS — RUN ONCE
+    // Cards: CSS stagger
+    // Bars: grow from baseline with JS
+    // Line: draw via dashoffset
+    // =============================
+    (function(){
+      const hero = document.getElementById('heroSVG');
+      let played = false;
+
+      const prepLine = () => {
+        const line = document.getElementById('trend');
+        // Compute length and set CSS var for animation
+        const len = line.getTotalLength();
+        line.style.strokeDasharray = len;
+        line.style.strokeDashoffset = len;
+        line.style.setProperty('--line-len', len);
+      };
+
+      const animateBars = () => {
+        const bars = hero.querySelectorAll('.bar');
+        bars.forEach(bar => {
+          const target = +bar.getAttribute('y2');
+          // start at baseline
+          bar.setAttribute('data-target', target);
+          bar.setAttribute('y2', '60');
+        });
+
+        const start = performance.now();
+        const dur = 900;
+
+        function tick(now){
+          const t = Math.min(1, (now - start) / dur);
+          const ease = t<.5 ? 2*t*t : -1+(4-2*t)*t; // easeInOutQuad
+          bars.forEach(bar=>{
+            const end = +bar.getAttribute('data-target');
+            const val = 60 - (60 - end) * ease;
+            bar.setAttribute('y2', val.toFixed(2));
+          });
+          if(t<1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      };
+
+      const playHero = () => {
+        if(played) return;
+        played = true;
+        hero.classList.add('animate');
+        prepLine();
+        animateBars();
+      };
+
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ playHero(); io.unobserve(hero); }
+        });
+      }, {threshold:.4});
+      io.observe(hero);
+    })();
+
+    // Contact form (submit success)
+    (function(){
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ok = validateField('name', v => v.trim().length>0)
+               & validateEmail() & validateField('message', v => v.trim().length>0);
+        if(!ok){ return; }
+        success.style.display = 'block';
+        form.reset();
+        // reset field states
+        ['name','email','message'].forEach(id=>{
+          const wrap = document.getElementById('field-'+id);
+          wrap.classList.remove('valid','invalid');
+        });
+      });
+    })();
+
+    // =============================
+    // (f) REAL-TIME VALIDATION
+    // =============================
+    function validateField(id, testFn){
+      const input = document.getElementById(id);
+      const wrap = document.getElementById('field-'+id);
+      const val = input.value || '';
+      const valid = !!testFn(val);
+      wrap.classList.toggle('valid', valid);
+      wrap.classList.toggle('invalid', !valid && val.length>0);
+      input.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      return valid;
+    }
+    function validateEmail(){
+      const email = document.getElementById('email').value || '';
+      // Simple RFC-ish pattern
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+      return validateField('email', v => re.test(v));
+    }
+    (function attachLiveValidation(){
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const message = document.getElementById('message');
+
+      name.addEventListener('blur', ()=>validateField('name', v => v.trim().length>0));
+      name.addEventListener('input', ()=>validateField('name', v => v.trim().length>0));
+
+      email.addEventListener('blur', validateEmail);
+      email.addEventListener('input', validateEmail);
+
+      message.addEventListener('blur', ()=>validateField('message', v => v.trim().length>0));
+      message.addEventListener('input', ()=>validateField('message', v => v.trim().length>0));
+    })();
+
+    // =============================
+    // Extra: make hero line draw after CSS class applied
+    // (Handled by IntersectionObserver above via CSS variable)
+    // =============================
+  </script>
+</body>
+</html>
